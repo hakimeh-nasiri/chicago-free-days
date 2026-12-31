@@ -11,7 +11,7 @@ from html import escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NAMES = {"en": "English", "fa": "فارسی", "ar": "العربية", "ur": "اردو", "zh": "中文"}
+NAMES = {"en": "English", "es": "Español", "fa": "فارسی", "ar": "العربية", "ur": "اردو", "zh": "中文"}
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 FIELDS = ("name", "short", "summary", "proof", "booking", "catch", "held_why")

@@ -65,8 +65,8 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDi
       const x = await q.evaluate(() => { document.querySelectorAll('[lang="en"]:not(html)').forEach(n => n.remove());
         const attrs = [...document.querySelectorAll("[aria-label],[title],[placeholder]")].map(n => [n.ariaLabel, n.title].join(" ")).join("\n");
         return { wide: document.documentElement.scrollWidth - innerWidth, dir: document.documentElement.dir, text: document.body.innerText + "\n" + attrs + "\n" + document.title }; });
-      if (x.wide > 0) bad.push(f + " is " + x.wide + " px too wide"); if (x.dir !== (f.startsWith("zh") ? "ltr" : "rtl")) bad.push(f + " direction");
-      const en = x.text.replace(/SAMPLE INTRO\.|Giant Dome Theater|Sample Host|[\w.@]+\.(com|org|example)/g, "").match(/[A-Za-z']+( [A-Za-z']+){2,}|undefined|NaN|\{\w+\}/g); if (en) bad.push(f + ": " + en[0]); }
+      if (x.wide > 0) bad.push(f + " is " + x.wide + " px too wide"); if (x.dir !== (/^(zh|es)/.test(f) ? "ltr" : "rtl")) bad.push(f + " direction");
+      const en = x.text.replace(/SAMPLE INTRO\.|«Illinois Resident»|Giant Dome Theater|Sample Host|[\w.@]+\.(com|org|example)/g, "").match(f.startsWith("es") ? /\b(the|and|of|with|free|days?|museums?|open|book(ing)?|read|from|until|for|is|page|Monday|January)\b|\b(The|Free|Open|Book|Read|Until|From|Museum)\b|undefined|\bNaN\b|\{\w+\}/g : /[A-Za-z']+( [A-Za-z']+){2,}|undefined|NaN|\{\w+\}/g); if (en) bad.push(f + ": " + en[0]); }
     await q.close(); ok(!bad.length, bad.slice(0, 5).join("; "));
   });
   await test("Each language lists the same free days, and changing language keeps the filters", async () => {

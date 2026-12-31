@@ -5,7 +5,7 @@
      owner_intro        one or two sentences shown on the About page: who runs the guide
      contact_email      an address somebody reads (it will be public)
      privacy_changed    the date you publish, YYYY-MM-DD
-     languages          optional, translated copies to publish: any of "fa", "ar", "ur", "zh" (texts in i18n/, see tools/i18n.py)
+     languages          optional, translated copies to publish: any of "es", "fa", "ar", "ur", "zh" (texts in i18n/, see tools/i18n.py)
      owner_reads_pages  true only when a person really rereads the museum pages each Monday
 2. Run from the site folder:  python tools/build_public.py [output folder, default ../docs]
 3. Commit the docs folder. The host publishes it. This script never uploads anything.

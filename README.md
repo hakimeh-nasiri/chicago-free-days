@@ -12,7 +12,7 @@ Free-day lists get copied from site to site, and mistakes travel with them. Most
 - Filters by residency, weekend, late opening, date and museum.
 - Adds a free day to a calendar, with the proof and booking rules in the entry.
 - Pauses its own calendar buttons when a museum's page is overdue for a recheck.
-- Reads in English, Persian, Arabic, Urdu and Simplified Chinese, right to left where the language needs it. If an English rule changes, the old translation is dropped and the new rule shows in English until it is translated.
+- Reads in English, Spanish, Persian, Arabic, Urdu and Simplified Chinese, right to left where the language needs it. If an English rule changes, the old translation is dropped and the new rule shows in English until it is translated.
 - Stores nothing about visitors: no accounts, analytics or outside scripts.
 
 ## How it is kept true
@@ -21,7 +21,7 @@ Free-day lists get copied from site to site, and mistakes travel with them. Most
 ## How it was made
 Built with AI assistance. The museum pages have been read with an AI tool so far, and every read is logged with who made it.
 
-The Persian, Arabic, Urdu and Chinese texts were translated with an AI tool. They were then translated back into English with a Mozilla engine, and the most important sentences also with Google and Microsoft, and compared with the original. No professional translator has reviewed them. They are in `source/i18n/`.
+The Spanish, Persian, Arabic, Urdu and Chinese texts were translated with an AI tool. They were then translated back into English with a Mozilla engine, and the most important sentences also with Google and Microsoft, and compared with the original. No professional translator has reviewed them. They are in `source/i18n/`.
 
 ## Folders
 | Folder | Contents |
