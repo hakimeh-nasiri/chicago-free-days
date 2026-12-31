@@ -12,6 +12,8 @@ from datetime import date
 from html import escape as e
 from pathlib import Path
 
+import i18n
+
 ROOT = Path(__file__).resolve().parent.parent
 MUSEUMS = json.loads((ROOT / "data/institutions.json").read_text("utf-8"))
 DAYS = [r for r in csv.DictReader(open(ROOT / "data/free_days.csv", encoding="utf-8")) if r["verification_status"] == "verified_official_page"]
@@ -24,6 +26,9 @@ META = []
 PUB = json.loads(os.environ["CFD_PUBLIC"]) if os.environ.get("CFD_PUBLIC") else None
 OUT = Path(os.environ["CFD_OUT"]) if PUB else ROOT
 BASE = urlparse(PUB["site_address"]).path if PUB else "/"      # "/" on pages.dev, "/repository-name/" on github.io
+
+
+LANGS = [i18n.Language(c) for c in (PUB or {}).get("languages", [])]
 
 
 def ver(name):
@@ -46,7 +51,14 @@ def hours(r):
     return f"until {clock(r['end_time'])}" if r["end_time"] else "hours not confirmed"
 
 
-def page(path, title, desc, body, data=False, museum=""):
+def switcher(path, up, here):
+    """Links to the same page in each language, written in that language."""
+    items = "".join(f'<li><a href="{up}{"" if c == "en" else c + "/"}{path}" lang="{lang}" hreflang="{lang}"{" aria-current=" + chr(34) + "true" + chr(34) if c == here else ""}>{i18n.NAMES[c]}</a></li>'
+                    for c, lang in [("en", "en")] + [(x.code, x.meta["lang"]) for x in LANGS])
+    return f'<ul class="langs" aria-label="Language">{items}</ul>'
+
+
+def page(path, title, desc, body, data=False, museum="", row=None):
     META.append((path, title, desc))
     up = BASE if path == "404.html" else "../" if "/" in path else ""   # a missing page can be at any depth
     items = "".join(f'<li><a href="{up}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == path else ""}>{t}</a></li>' for h, t in NAV)
@@ -59,9 +71,14 @@ def page(path, title, desc, body, data=False, museum=""):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{e(address)}">""" if PUB else '<meta name="robots" content="noindex, nofollow">')
     if path == "404.html": top = '<meta name="robots" content="noindex">'
+    langs = LANGS if path != "404.html" else []
+    if langs:
+        rel = "" if path == "index.html" else path
+        top += "".join(f'\n<link rel="alternate" hreflang="{h}" href="{e(PUB["site_address"] + pre + rel)}">'
+                       for h, pre in [("en", "")] + [(x.meta["lang"], x.code + "/") for x in langs] + [("x-default", "")])
     note = "Dates and rules can change. Confirm on the museum's own page before you travel." if PUB else "Private prototype under a working name. Not published. Confirm dates before you travel."
     (OUT / path).parent.mkdir(parents=True, exist_ok=True)
-    (OUT / path).write_text(f"""<!DOCTYPE html>
+    html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -74,7 +91,7 @@ def page(path, title, desc, body, data=False, museum=""):
 </head>
 <body{attrs}>
 <a class="skip" href="#main">Skip to content</a>
-<header><p class="topnote">{note}</p><div class="wrap">
+<header><p class="topnote">{note}</p>{"<!--langs-->" if langs else ""}<div class="wrap">
 <a class="brand" href="{up}index.html">Chicago <b>Free</b> Days</a>
 <button id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" aria-label="Main"><ul>{items}</ul></nav>
@@ -95,7 +112,14 @@ def page(path, title, desc, body, data=False, museum=""):
 <script src="{up}script.js?v={ver("script.js")}" defer></script>
 </body>
 </html>
-""", "utf-8")
+"""
+    (OUT / path).write_text(html.replace("<!--langs-->", switcher(path, up, "en")), "utf-8")
+    for x in langs:
+        extra = {"email": PUB["contact_email"], "host": PUB["host_name"], "site": PUB["site_address"]}
+        if row: x.text[title] = x.text["title: " + row["status"]].replace("{m}", x.text.get(row["name"], row["name"]))
+        file = OUT / x.code / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(x.page(html, path, extra, row and row["name"]).replace("<!--langs-->", switcher(path, "../" + up, x.code).replace('"Language"', f'"{x.tr("Language")}"')), "utf-8")
 
 
 def load_error(links):
@@ -207,7 +231,7 @@ for m in MUSEUMS:
          f"""<article class="wrap museum-page"><p class="crumb"><a href="../index.html#museums">All museums</a></p>
 <header class="museum-head"><h1>{e(m["name"])}</h1><p class="area">{e(m["area"])}</p><p class="lede">{e(m["summary"])}</p></header>
 <div class="museum-cols">{dates}<aside><h2>Before you go</h2>{rules}{src}<p class="source"><a href="../pages/corrections.html">Report a wrong date</a></p></aside></div></article>
-<div id="status" role="status"></div>""", data=bool(rows), museum=m["id"] if rows else "")
+<div id="status" role="status"></div>""", data=bool(rows), museum=m["id"] if rows else "", row=m)
 
 booking = "".join(f'<tr><th scope="row"><a href="../museums/{m["id"]}.html">{e(m["name"])}</a></th><td>{NEED[m["booking_need"]]}</td><td>{e(m["booking"])}</td></tr>'
                   for m in sorted((m for m in MUSEUMS if m["status"] == "dated"), key=lambda m: list(NEED).index(m["booking_need"])))
@@ -320,6 +344,13 @@ else:
 if PUB:
     page("404.html", "Page not found | Chicago Free Days", "This page does not exist. Go to the calendar of free museum days.",
          f"""<article class="wrap prose"><h1>This page does not exist</h1><p>The address may be old or mistyped. <a href="{BASE}index.html#calendar">See upcoming free days</a>.</p></article>""")
+
+for x in LANGS:
+    (OUT / "data" / f"{x.code}.js").write_text(x.script({r["date_note"] for r in DAYS}), "utf-8")
+    left = [k for k in x.missing if k != PUB["owner_intro"]]
+    unused = [k for k in x.text if k not in x.used and not k.startswith("title: ")]
+    print(f"{x.code}: {len(left)} texts not translated, shown in English" + "".join("\n  - " + k for k in left) + (f"; {len(unused)} unused translations" if unused else ""))
+    if os.environ.get("CFD_KEYS"): Path(os.environ["CFD_KEYS"]).write_text(json.dumps(x.missing, ensure_ascii=False), "utf-8")
 
 out = ROOT.parent / "marketing/TITLES_AND_META.csv"
 if not PUB and out.parent.exists():

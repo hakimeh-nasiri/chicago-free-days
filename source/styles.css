@@ -23,7 +23,7 @@ input[type="date"]:focus-within { outline: 3px solid var(--red); outline-offset:
 button, input, select, textarea { font: inherit; color: inherit; }
 .wrap { width: min(76rem, 100% - 2.5rem); margin-inline: auto; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: absolute; left: 1rem; top: -4rem; background: var(--ink); color: #fff; padding: .75rem 1rem; z-index: 5; }
+.skip { position: absolute; inset-inline-start: 1rem; top: -4rem; background: var(--ink); color: #fff; padding: .75rem 1rem; z-index: 5; }
 .skip:focus { top: 1rem; color: #fff; }
 .topnote { background: var(--ink); color: #fff; font-size: .875rem; padding: .45rem max(1.25rem, (100% - 76rem) / 2); }
 
@@ -61,7 +61,7 @@ nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-th
 #weekend-sheet .who > * { display: block; }
 #weekend-next { margin-top: 1.5rem; font-size: .95rem; }
 #weekend-next li { display: flex; gap: .75rem; align-items: baseline; }
-#weekend-next .link { flex: none; width: 6.6rem; text-align: left; }
+#weekend-next .link { flex: none; width: 6.6rem; text-align: start; }
 .link { background: none; border: 0; padding: .55rem 0; min-height: 2.5rem; color: var(--lake); font-weight: 650; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .link:hover { color: var(--red); }
 
@@ -75,7 +75,7 @@ nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-th
 .tile:has(button):hover { background: var(--ink); color: #fff; }
 .tile:has(button):hover .num { color: #fff; }
 .tile .dow { font-weight: 650; }
-.tile .mon { position: absolute; right: .9rem; top: 1.2rem; font-size: .9rem; }
+.tile .mon { position: absolute; inset-inline-end: .9rem; top: 1.2rem; font-size: .9rem; }
 .tile .num { font-size: 3.6rem; font-weight: 800; color: var(--red); margin: .1rem 0 0; }
 .tile .who { font-size: .9rem; line-height: 1.35; margin-top: .5rem; overflow-wrap: anywhere; }
 .tile.none { background: #e3f1f7; }
@@ -95,7 +95,7 @@ nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-th
 #clear-filters { margin-top: 1.3rem; width: 100%; }
 .remember { margin-top: .6rem; }
 .notice { background: #fff1d6; color: #573400; padding: .9rem 1.1rem; margin-bottom: 1.2rem; font-weight: 600; }
-.notice ul { list-style: disc; padding-left: 1.2rem; font-weight: 500; }
+.notice ul { list-style: disc; padding-inline-start: 1.2rem; font-weight: 500; }
 .notice a, .notice .btn.plain { color: #573400; box-shadow: none; }
 .notice .btn.plain { box-shadow: inset 0 0 0 2px #573400; margin-top: .6rem; }
 .notice .btn.plain:hover { background: #573400; color: #fff; }
@@ -111,11 +111,11 @@ nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-th
 .month-head button { width: 2.75rem; height: 2.75rem; border: 2px solid var(--lake); border-radius: 3px; background: none; color: var(--lake); font-size: 1.6rem; line-height: 1; cursor: pointer; }
 .month-head button:hover:not(:disabled) { background: var(--lake); color: #fff; }
 .month-head button:disabled { border-color: var(--rule); color: #8a9aa3; cursor: default; }
-.key { margin-left: auto; display: flex; gap: 1.1rem; font-size: .95rem; }
-.key span::before { content: ""; display: inline-block; width: .3rem; height: 1rem; margin-right: .45rem; vertical-align: -.12rem; background: var(--red); }
+.key { margin-inline-start: auto; display: flex; gap: 1.1rem; font-size: .95rem; }
+.key span::before { content: ""; display: inline-block; width: .3rem; height: 1rem; margin-inline-end: .45rem; vertical-align: -.12rem; background: var(--red); }
 .key .k-all::before { background: var(--lake); }
 #month table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-#month th { text-align: left; font-size: .9rem; padding: .5rem .6rem; font-weight: 650; }
+#month th { text-align: start; font-size: .9rem; padding: .5rem .6rem; font-weight: 650; }
 #month abbr { text-decoration: none; }
 #month td { border: 1px solid var(--rule); height: 6.4rem; vertical-align: top; padding: 0; }
 #month td > .d { display: block; padding: .35rem .6rem; }
@@ -128,8 +128,8 @@ nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-th
 #month td button:hover, #month td button[aria-pressed=true] { background: var(--ink); color: #fff; }
 #month td button:hover .d, #month td button[aria-pressed=true] .d { color: #fff; }
 #month td button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; position: relative; z-index: 1; }
-#month .names span { display: block; font-size: .85rem; line-height: 1.25; margin-top: .22rem; padding-left: .4rem; border-left: 3px solid var(--red); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#month .names span.all { border-left-color: var(--lake); }
+#month .names span { display: block; font-size: .85rem; line-height: 1.25; margin-top: .22rem; padding-inline-start: .4rem; border-inline-start: 3px solid var(--red); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#month .names span.all { border-inline-start-color: var(--lake); }
 #month .n { display: none; }
 
 #count { font-weight: 700; font-size: 1.15rem; padding-bottom: .9rem; border-bottom: 3px solid var(--ink); }
@@ -146,7 +146,7 @@ nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-th
 .facts li { font-weight: 550; }
 .facts .open-to-all { color: var(--lake); font-weight: 700; }
 .bring summary { cursor: pointer; color: var(--lake); font-weight: 650; padding: .45rem 0; font-size: 1rem; }
-.bring dl { border-left: 3px solid var(--mist); padding: 0 0 .3rem 1rem; max-width: 44rem; }
+.bring dl { border-inline-start: 3px solid var(--mist); padding: 0 0 .3rem; padding-inline-start: 1rem; max-width: 44rem; }
 .bring dt:first-child { margin-top: 0; }
 .note { background: var(--pale); padding: .4rem .7rem; margin-top: .5rem; font-size: 1rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; align-items: center; margin-top: .8rem; }
@@ -188,7 +188,7 @@ nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-th
 .museum-cols aside { background: var(--pale); padding: 1.4rem 1.5rem 1.2rem; }
 .dates > p { margin-top: .9rem; max-width: 42rem; }
 .source { font-size: .95rem; margin-top: .9rem; }
-.plain-dates { list-style: disc; padding-left: 1.3rem; }
+.plain-dates { list-style: disc; padding-inline-start: 1.3rem; }
 
 dt { font-weight: 700; margin-top: .5rem; }
 
@@ -199,11 +199,11 @@ dt { font-weight: 700; margin-top: .5rem; }
 .always { margin-top: 1.6rem; max-width: 38rem; }
 .prose h1 { font-size: clamp(2.6rem, 6.5vw, 4.4rem); max-width: 16ch; }
 .prose h2 { font-size: 1.9rem; margin-top: 2.75rem; }
-.prose ul { list-style: disc; padding-left: 1.3rem; }
-.prose ol { list-style: decimal; padding-left: 1.3rem; }
+.prose ul { list-style: disc; padding-inline-start: 1.3rem; }
+.prose ol { list-style: decimal; padding-inline-start: 1.3rem; }
 .prose li + li { margin-top: .4rem; }
 .prose table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: 1rem; }
-.prose th, .prose td { text-align: left; vertical-align: top; padding: .7rem .8rem .7rem 0; border-bottom: 1px solid var(--rule); }
+.prose th, .prose td { text-align: start; vertical-align: top; padding: .7rem 0; padding-inline-end: .8rem; border-bottom: 1px solid var(--rule); }
 .scroll { overflow-x: auto; }
 .todo { background: #fff1d6; color: #573400; padding: .9rem 1.1rem; margin-top: 1rem; }
 footer { background: var(--mist); padding: 2.5rem 0 3rem; }
@@ -219,7 +219,7 @@ footer li { padding: .3rem 0; }
   .calendar, .hero > .wrap, .museum-cols { grid-template-columns: minmax(0, 1fr); }
   #weekend { margin-top: 2rem; max-width: 30rem; }
   .museum { grid-template-columns: minmax(0, 1fr); }
-  #week { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 9.2rem; overflow-x: auto; scroll-snap-type: x proximity; margin-right: -1.25rem; padding-bottom: .5rem; }
+  #week { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 9.2rem; overflow-x: auto; scroll-snap-type: x proximity; margin-inline-end: -1.25rem; padding-bottom: .5rem; }
   .tile { scroll-snap-align: start; }
   .trust { grid-template-columns: 1fr; }
 }
@@ -252,8 +252,46 @@ footer li { padding: .3rem 0; }
 #active .active-label { font-weight: 700; }
 #active-list { display: flex; flex-wrap: wrap; gap: .5rem; }
 #active-list button { background: var(--ink); color: #fff; border: 0; border-radius: 3px; min-height: 2.5rem; padding: .3rem .8rem; font-size: 1rem; font-weight: 600; cursor: pointer; }
-#active-list button::after { content: "\00d7"; margin-left: .55rem; font-size: 1.25rem; line-height: 0; vertical-align: -.08em; }
+#active-list button::after { content: "\00d7"; margin-inline-start: .55rem; font-size: 1.25rem; line-height: 0; vertical-align: -.08em; }
 #active-list button:hover { background: var(--red); }
 .btn.small { padding: .35rem .8rem; font-size: .95rem; min-height: 2.75rem; }
 a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 a.btn:hover { color: #fff; }
+
+/* Language links, in the dark strip under the note */
+.langs { background: var(--ink); display: flex; flex-wrap: wrap; gap: 0 1.35rem; padding: 0 max(1.25rem, (100% - 76rem) / 2) .3rem; font-size: .95rem; }
+.langs a { color: #fff; display: block; padding: .25rem 0; min-height: 2rem; text-decoration: none; }
+.langs a:hover { color: #fff; text-decoration: underline; }
+.langs [aria-current] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: #ff8e88; }
+.langs :focus-visible { outline-color: #fff; outline-offset: 1px; }
+
+/* Other languages. Latin letters and 0-9 keep the site's own fonts; the added fonts load only on pages that use them. */
+@font-face { font-family: "Vazirmatn"; src: url("assets/fonts/vazirmatn-arabic-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+600-6FF, U+750-77F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Nastaliq"; src: url("assets/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2") format("woff2"); font-weight: 100 550; font-display: swap; unicode-range: U+600-6FF, U+750-77F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Nastaliq"; src: url("assets/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2") format("woff2"); font-weight: 551 900; font-display: swap; unicode-range: U+600-6FF, U+750-77F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
+:root:is(:lang(fa), :lang(ar), :lang(ur)) { --display: "Big Shoulders", "Vazirmatn", Tahoma, sans-serif; --text: "Franklin", "Vazirmatn", Tahoma, sans-serif; }
+:root:lang(zh) { --cjk: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; --display: "Big Shoulders", var(--cjk); --text: "Franklin", var(--cjk); }
+.langs [lang="fa"], .langs [lang="ar"], .langs [lang="ur"] { font-family: "Vazirmatn", Tahoma, sans-serif; }
+:root:not(:lang(en)) body { line-height: 1.75; }
+:root:not(:lang(en)) :is(h1, h2:not(.small-title), .brand, .month-head h3, .museum h4) { line-height: 1.35; }
+:root:not(:lang(en)) h1 { font-size: clamp(2.1rem, 4.6vw, 3.9rem); max-width: 24ch; }
+:root:not(:lang(en)) h2:not(.small-title) { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+:root:not(:lang(en)) :is(.prose h2, .museum-cols h2) { font-size: 1.7rem; }
+:root:not(:lang(en)) :is(.small-title, .link, .check, .date) { line-height: 1.6; }
+:root:not(:lang(en)) :is(#weekend-sheet .dow, #weekend-sheet .mon) { font-size: 1.5rem; line-height: 1.5; }
+:root:lang(fa) #weekend-sheet .num { font-size: 5.6rem; line-height: 1.1; }
+:root:lang(fa) :is(.tile .num, .date .num) { line-height: 1.25; }
+:root:not(:lang(en)) .museum h4 { font-size: 1.3rem; }
+:root:not(:lang(en)) #month .names span { line-height: 1.6; }
+.original { display: block; font: 600 .95rem/1.5 "Franklin", Arial, sans-serif; color: var(--soft); }
+[dir="rtl"] .original { text-align: right; }
+.museum .original { color: #b9cdd7; }
+.museum-head .original { font-size: 1.15rem; margin-top: .3rem; }
+[dir="rtl"] input[type="url"] { direction: ltr; }
+/* Urdu is read in Nastaliq, which slopes and needs tall lines. Small labels stay in the plainer script. */
+:root:lang(ur) :is(h1, h2, h3, h4, .lede, .always, .brand, .prose p, .prose li, .trust p, .intro, dd, .note, summary, .topnote, footer p) { font-family: "Franklin", "Nastaliq", "Vazirmatn", Tahoma, sans-serif; line-height: 2.15; }
+:root:lang(ur) :is(h1, h2:not(.small-title)) { font-size: clamp(1.75rem, 3.8vw, 3rem); line-height: 2; }
+:root:lang(ur) h2:not(.small-title) { font-size: clamp(1.5rem, 2.9vw, 2.1rem); }
+:root:lang(ur) .brand { line-height: 2; }
+:root:lang(ur) .date { font-family: var(--text); line-height: 1.6; }
+:root:lang(ur) .month-head h3 { font-family: var(--display); line-height: 1.35; }

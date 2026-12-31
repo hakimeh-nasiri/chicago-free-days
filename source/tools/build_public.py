@@ -5,6 +5,7 @@
      owner_intro        one or two sentences shown on the About page: who runs the guide
      contact_email      an address somebody reads (it will be public)
      privacy_changed    the date you publish, YYYY-MM-DD
+     languages          optional, translated copies to publish: any of "fa", "ar", "ur", "zh" (texts in i18n/, see tools/i18n.py)
      owner_reads_pages  true only when a person really rereads the museum pages each Monday
 2. Run from the site folder:  python tools/build_public.py [output folder, default ../docs]
 3. Commit the docs folder. The host publishes it. This script never uploads anything.
@@ -28,6 +29,8 @@ def main():
     try: date.fromisoformat(s["privacy_changed"])
     except ValueError: sys.exit("Not built. privacy_changed must be a date such as 2027-01-04.")
     s.setdefault("owner_reads_pages", False)
+    for c in s.setdefault("languages", []):
+        if not (ROOT / "i18n" / f"{c}.json").exists(): sys.exit(f"Not built. No translation file for language {c}.")
 
     run = lambda f, **env: subprocess.run([sys.executable, str(ROOT / "tools" / f)], check=True, env={**os.environ, **env})
     run("build_data.py")
@@ -46,7 +49,7 @@ def main():
     (dest / ".nojekyll").write_text("", "utf-8")            # GitHub Pages: serve the files as they are
     pages = sorted(p for p in dest.rglob("*.html"))
     (dest / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {s['site_address']}sitemap.xml\n", "utf-8")
-    urls = "".join(f"<url><loc>{s['site_address']}{'' if p.name == 'index.html' else p.relative_to(dest).as_posix()}</loc><lastmod>{built}</lastmod></url>" for p in pages if p.name != "404.html")
+    urls = "".join(f"<url><loc>{s['site_address']}{re.sub('(^|/)index.html$', r'\1', p.relative_to(dest).as_posix())}</loc><lastmod>{built}</lastmod></url>" for p in pages if p.name != "404.html")
     (dest / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', "utf-8")
 
     bad = [f"{p.name}: {w}" for p in pages for w in ('class="todo"', "efore launch", "Private prototype", "prototype", "working name") if w in p.read_text("utf-8")]

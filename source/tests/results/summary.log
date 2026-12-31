@@ -1,4 +1,4 @@
-Site tests, run 2026-12-31 18:49 UTC, Chromium on Linux
+Site tests, run 2026-12-31 20:40 UTC, Chromium on Linux
 
 site: 29 passed, 0 failed  [node tests/site.test.js]
 technical: 25 passed, 0 failed  [node tests/technical.test.js]
@@ -8,6 +8,6 @@ structured data: 1 passed, 0 failed  [node tests/structured_check.js]
 calendar files: 16 passed, 0 failed  [python3 tests/test_ics.py]
 maintenance: 17 passed, 0 failed  [python3 tests/test_maintenance.py]
 primary rate: 7 passed, 0 failed  [python3 tests/test_primary_rate.py]
-public copy: 9 passed, 0 failed  [node tests/public.test.js]
+public copy: 14 passed, 0 failed  [node tests/public.test.js]
 
-TOTAL: 142 passed, 0 failed
+TOTAL: 147 passed, 0 failed
