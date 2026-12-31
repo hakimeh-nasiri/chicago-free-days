@@ -100,7 +100,8 @@ def page(path, title, desc, body, data=False, museum="", row=None):
 {body}
 </main>
 <footer><div class="wrap">
-<p>An independent guide. Not affiliated with, or endorsed by, any museum or the City of Chicago. Museums can change dates and rules at any time.</p>
+<div><p>An independent guide. Not affiliated with, or endorsed by, any museum or the City of Chicago. Museums can change dates and rules at any time.</p>
+<!--machine--></div>
 <ul>
 <li><a href="{up}pages/how-it-works.html">How free days work</a></li>
 <li><a href="{up}pages/corrections.html">Report a wrong date</a></li>
@@ -113,13 +114,14 @@ def page(path, title, desc, body, data=False, museum="", row=None):
 </body>
 </html>
 """
-    (OUT / path).write_text(html.replace("<!--langs-->", switcher(path, up, "en")), "utf-8")
+    (OUT / path).write_text(html.replace("<!--langs-->", switcher(path, up, "en")).replace("<!--machine-->", ""), "utf-8")
     for x in langs:
         extra = {"email": PUB["contact_email"], "host": PUB["host_name"], "site": PUB["site_address"]}
         if row: x.text[title] = x.text["title: " + row["status"]].replace("{m}", x.text.get(row["name"], row["name"]))
         file = OUT / x.code / path
         file.parent.mkdir(parents=True, exist_ok=True)
-        file.write_text(x.page(html, path, extra, row and row["name"]).replace("<!--langs-->", switcher(path, "../" + up, x.code).replace('"Language"', f'"{x.tr("Language")}"')), "utf-8")
+        file.write_text(x.page(html, path, extra, row and row["name"]).replace("<!--langs-->", switcher(path, "../" + up, x.code).replace('"Language"', f'"{x.tr("Language")}"'))
+                        .replace("<!--machine-->", '<p class="machine">' + x.meta["machine_note"].replace("<a>", f'<a href="{up}pages/corrections.html">') + "</p>"), "utf-8")
 
 
 def load_error(links):

@@ -21,7 +21,7 @@ Free-day lists get copied from site to site, and mistakes travel with them. Most
 ## How it was made
 Built with AI assistance. The museum pages have been read with an AI tool so far, and every read is logged with who made it.
 
-The Persian text was translated with an AI tool. It is in `source/i18n/fa.json`.
+The Persian text was translated with an AI tool. It was then translated back into English with Google, Microsoft and Mozilla engines and compared with the original. No professional translator has reviewed it. It is in `source/i18n/fa.json`.
 
 ## Folders
 | Folder | Contents |

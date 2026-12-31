@@ -209,6 +209,7 @@ dt { font-weight: 700; margin-top: .5rem; }
 footer { background: var(--mist); padding: 2.5rem 0 3rem; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: space-between; }
 footer p { max-width: 40rem; }
+footer .machine { margin-top: .75rem; }
 footer li { padding: .3rem 0; }
 
 .debug { position: fixed; right: .75rem; bottom: .75rem; width: min(34rem, calc(100% - 1.5rem)); max-height: 40vh; overflow: auto; background: #081016; color: #d9f0fa; padding: .8rem 1rem; z-index: 6; font: 400 .8rem/1.4 Consolas, monospace; }
