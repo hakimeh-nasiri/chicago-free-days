@@ -1,0 +1,13 @@
+Site tests, run 2026-12-31 18:49 UTC, Chromium on Linux
+
+site: 29 passed, 0 failed  [node tests/site.test.js]
+technical: 25 passed, 0 failed  [node tests/technical.test.js]
+freshness: 27 passed, 0 failed  [node tests/freshness.test.js]
+accessibility: 11 passed, 0 failed  [node tests/a11y.test.js]
+structured data: 1 passed, 0 failed  [node tests/structured_check.js]
+calendar files: 16 passed, 0 failed  [python3 tests/test_ics.py]
+maintenance: 17 passed, 0 failed  [python3 tests/test_maintenance.py]
+primary rate: 7 passed, 0 failed  [python3 tests/test_primary_rate.py]
+public copy: 9 passed, 0 failed  [node tests/public.test.js]
+
+TOTAL: 142 passed, 0 failed

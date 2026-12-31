@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Report a wrong date | Chicago Free Days</title>
+<meta name="description" content="How to report a wrong date, a changed rule or a broken link, and what happens to your note.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=947b1490">
+</head>
+<body data-up="../">
+<a class="skip" href="#main">Skip to content</a>
+<header><p class="topnote">Private prototype under a working name. Not published. Confirm dates before you travel.</p><div class="wrap">
+<a class="brand" href="../index.html">Chicago <b>Free</b> Days</a>
+<button id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="../index.html#calendar">Calendar</a></li><li><a href="../index.html#museums">Museums</a></li><li><a href="../pages/how-it-works.html">How free days work</a></li><li><a href="../pages/about.html">About</a></li></ul></nav>
+</div></header>
+<main id="main">
+<article class="wrap prose">
+<h1>Something wrong? Tell us.</h1>
+<p>Fill in what you know and this page will write a short note for you to copy and email. Nothing you type on this page is sent or stored.</p>
+<p class="todo">Before launch: add a contact address in launch_settings.json. Until then there is nowhere to send the note.</p>
+<form id="correction-form">
+<label class="field">Museum<input name="museum" required autocomplete="off"></label>
+<label class="field">Date affected (optional)<input type="date" name="date"></label>
+<label class="field">What is wrong?<textarea name="problem" rows="4" required></textarea></label>
+<label class="field">Link to the museum page that shows it (optional)<input type="url" name="link" placeholder="https://" autocomplete="off"></label>
+<p><button class="btn" type="submit">Write my note</button></p>
+</form>
+<div id="correction-result" hidden><label class="field">Your note, ready to copy<textarea id="correction-out" rows="6" readonly></textarea></label></div>
+<h2>What happens to a correction</h2>
+<p>This is the planned process. It starts when the guide has an owner and a contact address.</p>
+<ol><li>The museum's own page is opened the same day your note is read, or the next day.</li>
+<li>If the date is wrong or unclear, it comes off the calendar straight away.</li>
+<li>It is fixed, the "read" date changes and the correction is recorded.</li>
+<li>If two published dates are wrong in the same month, the calendar pauses until every source is reread.</li></ol>
+</article>
+</main>
+<footer><div class="wrap">
+<p>An independent guide. Not affiliated with, or endorsed by, any museum or the City of Chicago. Museums can change dates and rules at any time.</p>
+<ul>
+<li><a href="../pages/how-it-works.html">How free days work</a></li>
+<li><a href="../pages/corrections.html">Report a wrong date</a></li>
+<li><a href="../pages/privacy.html">Privacy</a></li>
+<li><a href="../pages/about.html">About</a></li>
+</ul>
+</div></footer>
+<script src="../analytics.js?v=ee11fbe9" defer></script>
+<script src="../script.js?v=acd16baa" defer></script>
+</body>
+</html>

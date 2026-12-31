@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+*.zip
+source/tests/results/*
+!source/tests/results/summary.log
+.DS_Store
+Thumbs.db

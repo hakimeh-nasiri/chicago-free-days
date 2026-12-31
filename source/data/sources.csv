@@ -1,0 +1,16 @@
+source_id,institution_id,role,url,owner,backup_owner,read_minutes,window_days,what_to_confirm
+field,field,dates,https://www.fieldmuseum.org/our-events/free-wednesdays,Hana,,5,28,Each Wednesday on its own event page; hours; proof (CityKey dropped from current pages); booking wording
+shedd,shedd,dates,https://www.sheddaquarium.org/plan-a-visit/get-tickets/discounts-and-free-hours/illinois-resident-free-hours,Hana,,8,28,All day and night dates; late closings; $5 online fee; phone line
+griffin,griffin,dates,https://www.griffinmsi.org/zipcode-validation,Hana,,6,28,Date ranges by month; new dates announced; also open griffinmsi.org/hours for that month's hours
+nature,nature,dates,https://naturemuseum.org/plan-your-visit/illinois-resident-free-days,Hana,,6,28,The 2027 schedule; its last-updated line; add-on price
+obama,obama,weekly_rule,https://www.obama.org/visit/museum-ticket-discounts/illinois-free-days/,Hana,,5,21,Tuesday rule; hours; proof; booking wording; also open obama.org/visit/museum-tickets for closures and last entry; do the two pages still differ on booking?
+mca,mca,weekly_rule,https://mcachicago.org/visit/faq/,Hana,,3,42,Tuesday after 5 rule; Tuesday hours; holiday closures; also open mcachicago.org/free
+awm,awm,dates,https://americanwritersmuseum.org/chicago-museum-free-days/,Hana,,4,28,Twelve third Sundays; hours; registration rule
+chm-mlk,chm,dates,https://www.chicagohistory.org/event/commemorative-day-martin-luther-king-jr-day-2027/,Hana,,3,28,Date with year; free for Illinois residents; event hours
+chm,chm,held,https://www.chicagohistory.org/visit-us/,Hana,,5,14,Has a year been added next to the January and February list? Look for new Commemorative Day pages
+adler,adler,held,https://www.adlerplanetarium.org/tickets/,Hana,,4,21,Does the heading now say 2027? Also open adlerplanetarium.org/visit/tickets
+aic,aic,held,https://www.artic.edu/visit/free-admission,Hana,,4,28,Do the winter weekdays now show a year?
+dusable,dusable,held,https://dusablemuseum.org/visitor/,Hana,,4,35,Who qualifies on Wednesdays; any year or end date
+nmma,nmma,always_free,https://nationalmuseumofmexicanart.org/visit,Hana,,3,42,Still free for all; hours; holiday closures
+lpz,lpz,always_free,https://www.lpzoo.org/visit/,Hana,,3,49,Still free for all; hours; parking price
+chm-presidents,chm,dates,https://www.chicagohistory.org/event/commemorative-day-presidents-day-2027/,Hana,,3,28,Date with year; free for Illinois residents; gallery hours

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://hakimeh-nasiri.github.io/chicago-free-days/">
+<meta property="og:title" content="Chicago free museum days: checked dates and rules">
+<meta property="og:description" content="Upcoming free museum days in Chicago, read on each museum&#x27;s own page, with residency, proof and booking rules. Filter by weekend, date or museum.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hakimeh-nasiri.github.io/chicago-free-days/">
+<title>Chicago free museum days: checked dates and rules</title>
+<meta name="description" content="Upcoming free museum days in Chicago, read on each museum&#x27;s own page, with residency, proof and booking rules. Filter by weekend, date or museum.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=947b1490">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><p class="topnote">Dates and rules can change. Confirm on the museum's own page before you travel.</p><div class="wrap">
+<a class="brand" href="index.html">Chicago <b>Free</b> Days</a>
+<button id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="index.html#calendar">Calendar</a></li><li><a href="index.html#museums">Museums</a></li><li><a href="pages/how-it-works.html">How free days work</a></li><li><a href="pages/about.html">About</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div class="opening"><h1>Go to the museum for free. <br>Know the rules first.</h1>
+<p class="lede">Upcoming free days at Chicago museums, each one read on the museum's own page. See who qualifies, what proof to bring and whether to book.</p>
+<div class="hero-actions"><a class="btn" href="#calendar">Find a free day</a>
+<button class="btn plain" id="weekend-btn" type="button" data-needs-list hidden>Only show weekends</button></div>
+<p class="always">Free every open day, for everyone: <a href="museums/nmma.html">National Museum of Mexican Art</a> and <a href="museums/lpz.html">Lincoln Park Zoo</a>.</p></div>
+<section id="weekend" aria-labelledby="weekend-label" hidden><h2 id="weekend-label" class="small-title">Next free weekend day</h2>
+<div id="weekend-sheet"></div><ul id="weekend-next" aria-label="Later weekend days"></ul></section>
+<div class="week-strip" data-needs-list hidden><h2 class="small-title">The next seven days. Choose a day to see the details.</h2>
+<ul id="week"></ul></div>
+</div></section>
+
+<section class="wrap calendar" id="calendar">
+<div class="head"><div><h2 id="results-title" tabindex="-1">Upcoming free days</h2>
+<p>Read on the museums' own pages <strong id="checked-on"></strong>.</p></div>
+<button class="btn plain" id="share" type="button" data-needs-list hidden>Share this view</button></div>
+<div id="load-error" class="notice"><h3>The list of dates has not loaded</h3>
+<p>Reload the page, and check that JavaScript is on. Until then, use the museums' own pages:</p><ul><li><a href="https://www.fieldmuseum.org/our-events/free-wednesdays">Field Museum</a></li><li><a href="https://www.sheddaquarium.org/plan-a-visit/get-tickets/discounts-and-free-hours/illinois-resident-free-hours">Shedd Aquarium</a></li><li><a href="https://www.griffinmsi.org/zipcode-validation">Griffin Museum of Science and Industry</a></li><li><a href="https://www.chicagohistory.org/visit-us/">Chicago History Museum</a></li><li><a href="https://naturemuseum.org/plan-your-visit/illinois-resident-free-days">Peggy Notebaert Nature Museum</a></li><li><a href="https://www.obama.org/visit/museum-ticket-discounts/illinois-free-days/">Obama Presidential Center Museum</a></li><li><a href="https://mcachicago.org/visit/faq/">Museum of Contemporary Art</a></li><li><a href="https://americanwritersmuseum.org/chicago-museum-free-days/">American Writers Museum</a></li></ul></div>
+<section id="month" aria-labelledby="month-title" data-needs-list hidden>
+<div class="month-head"><button id="prev-month" type="button" aria-label="Previous month">&lsaquo;</button><h3 id="month-title" aria-live="polite"></h3><button id="next-month" type="button" aria-label="Next month">&rsaquo;</button>
+<p class="key"><span class="k-res">Illinois residents</span><span class="k-all">Everyone</span></p></div>
+<table><thead><tr><th scope="col"><abbr title="Sunday">Sun</abbr></th><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th><th scope="col"><abbr title="Wednesday">Wed</abbr></th><th scope="col"><abbr title="Thursday">Thu</abbr></th><th scope="col"><abbr title="Friday">Fri</abbr></th><th scope="col"><abbr title="Saturday">Sat</abbr></th></tr></thead><tbody id="month-grid"></tbody></table>
+</section>
+<form id="filters" class="panel" aria-label="Filter free days" data-needs-list hidden><details open><summary>Filters<span id="filter-count"></span></summary>
+<fieldset><legend>Who is going?</legend>
+<label class="check"><input type="radio" name="who" value="resident" checked><span>Illinois residents</span></label>
+<label class="check"><input type="radio" name="who" value="everyone"><span>Someone from outside Illinois</span></label></fieldset>
+<fieldset><legend>Which days?</legend>
+<label class="check"><input type="radio" name="day" value="any" checked><span>Any day</span></label>
+<label class="check"><input type="radio" name="day" value="weekend"><span>Weekends</span></label>
+<label class="check"><input type="radio" name="day" value="weekday"><span>Weekdays</span></label>
+<label class="check"><input type="checkbox" name="late"><span>Open after 6 p.m.</span></label></fieldset>
+<fieldset><legend>Dates</legend>
+<label class="field">From<input type="date" name="from"></label>
+<label class="field">To<input type="date" name="to"></label></fieldset>
+<fieldset><legend>Museums</legend><div id="museum-options"></div></fieldset>
+<button class="btn plain" id="clear-filters" type="button">Clear filters</button>
+<label class="check remember"><input type="checkbox" name="remember"><span>Remember these filters in this browser</span></label>
+</details></form>
+<div id="results" data-needs-list hidden>
+<div id="saved" class="notice" hidden><p>These are the filters you saved last time.</p><button class="btn plain small" id="forget" type="button">Forget them</button></div>
+<p id="bad-link" class="notice" hidden></p>
+<div id="old-copy" class="notice" hidden><p id="old-copy-text"></p><button class="btn plain small" id="reload" type="button">Reload</button></div>
+<p id="stale" class="notice" hidden></p>
+<div id="active" hidden><p class="active-label">Showing only:</p><ul id="active-list"></ul><button class="link" id="active-clear" type="button">Clear all</button></div>
+<p id="count" role="status"></p>
+<ol id="days"></ol>
+<div id="empty" hidden><h3>No free days match these filters</h3><p id="empty-reason"></p>
+<p class="actions"><button class="btn" id="empty-next" type="button" hidden></button><button class="btn plain" id="empty-reset" type="button">Clear filters</button></p>
+<p>Free every open day: <a href="museums/nmma.html">National Museum of Mexican Art</a> and <a href="museums/lpz.html">Lincoln Park Zoo</a>.</p></div>
+<button class="btn plain" id="more" type="button">Show more dates</button>
+</div></section>
+
+<section class="museums" id="museums"><div class="wrap">
+<h2>The rules, museum by museum</h2>
+<p class="intro">Most free days are for Illinois residents only. Where a date could not be confirmed on the museum's own page, it is left out.</p>
+<h3>With confirmed dates</h3><ul id="museums-dated"></ul>
+<h3>Free every open day</h3><ul id="museums-always_free"></ul>
+<h3>On hold: dates not confirmed</h3><ul id="museums-held"></ul>
+</div></section>
+
+<section class="wrap trust"><h2>Why some museums have no dates here</h2>
+<div><p>Free-day lists get copied from site to site, and mistakes travel with them. While checking this calendar we found a widely read guide that differed from a museum's own page on two dates.</p>
+<p>So a date appears here only after it was read on the museum's own page. If the page gives no year, or could not be opened, the museum stays on hold. <a href="pages/how-it-works.html#checking">See how dates are checked</a> or <a href="pages/corrections.html">report a wrong date</a>.</p></div></section>
+<div id="status" role="status"></div>
+</main>
+<footer><div class="wrap">
+<p>An independent guide. Not affiliated with, or endorsed by, any museum or the City of Chicago. Museums can change dates and rules at any time.</p>
+<ul>
+<li><a href="pages/how-it-works.html">How free days work</a></li>
+<li><a href="pages/corrections.html">Report a wrong date</a></li>
+<li><a href="pages/privacy.html">Privacy</a></li>
+<li><a href="pages/about.html">About</a></li>
+</ul>
+</div></footer>
+<script src="data/free-days.js?v=757653d0" defer></script>
+<script src="analytics.js?v=ee11fbe9" defer></script>
+<script src="script.js?v=acd16baa" defer></script>
+</body>
+</html>
