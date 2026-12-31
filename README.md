@@ -26,4 +26,11 @@ Built with AI assistance. The museum pages have been read with an AI tool so far
 | `docs/` | The published site, plain HTML, CSS and JavaScript |
 | `source/` | Data, page builder, maintenance tool and tests |
 
-Not affiliated with any museum or the City of Chicago. Fonts are under the SIL Open Font License, in `docs/assets/fonts`.
+Not affiliated with any museum or the City of Chicago.
+
+## License
+Code and original text: [MIT](LICENSE), Copyright (c) 2026 Hana Nasiri.
+
+Not covered by the MIT license:
+- **Fonts** in `assets/fonts` stay under the SIL Open Font License, with their license files beside them.
+- **Museum names and linked pages** belong to the museums. The dates and rules are facts read from those pages on the day shown. They change, so check the museum's page before you rely on them.
