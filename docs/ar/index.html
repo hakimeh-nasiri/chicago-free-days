@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://hakimeh-nasiri.github.io/chicago-free-days/ar/">
+<meta property="og:title" content="أيام الدخول المجاني لمتاحف شيكاغو: تواريخ وقواعد مُراجَعة">
+<meta property="og:description" content="أيام الدخول المجاني القادمة في متاحف شيكاغو، مأخوذة من صفحة كل متحف، مع شروط الإقامة والإثبات والحجز. يمكن التصفية حسب عطلة نهاية الأسبوع أو التاريخ أو المتحف.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hakimeh-nasiri.github.io/chicago-free-days/ar/">
+<link rel="alternate" hreflang="en" href="https://hakimeh-nasiri.github.io/chicago-free-days/">
+<link rel="alternate" hreflang="fa" href="https://hakimeh-nasiri.github.io/chicago-free-days/fa/">
+<link rel="alternate" hreflang="ar" href="https://hakimeh-nasiri.github.io/chicago-free-days/ar/">
+<link rel="alternate" hreflang="ur" href="https://hakimeh-nasiri.github.io/chicago-free-days/ur/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hakimeh-nasiri.github.io/chicago-free-days/zh/">
+<link rel="alternate" hreflang="x-default" href="https://hakimeh-nasiri.github.io/chicago-free-days/">
+<title>أيام الدخول المجاني لمتاحف شيكاغو: تواريخ وقواعد مُراجَعة</title>
+<meta name="description" content="أيام الدخول المجاني القادمة في متاحف شيكاغو، مأخوذة من صفحة كل متحف، مع شروط الإقامة والإثبات والحجز. يمكن التصفية حسب عطلة نهاية الأسبوع أو التاريخ أو المتحف.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=e0db7bd5">
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header><p class="topnote">قد تتغير التواريخ والقواعد. تأكد من صفحة المتحف نفسه قبل الذهاب.</p><ul class="langs" aria-label="اللغة"><li><a href="../index.html" lang="en" hreflang="en">English</a></li><li><a href="../fa/index.html" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../ar/index.html" lang="ar" hreflang="ar" aria-current="true">العربية</a></li><li><a href="../ur/index.html" lang="ur" hreflang="ur">اردو</a></li><li><a href="../zh/index.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></li></ul><div class="wrap">
+<a class="brand" href="index.html">أيام شيكاغو <b>المجانية</b></a>
+<button id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">القائمة</button>
+<nav id="nav" aria-label="القائمة الرئيسية"><ul><li><a href="index.html#calendar">التقويم</a></li><li><a href="index.html#museums">المتاحف</a></li><li><a href="pages/how-it-works.html">كيف تعمل الأيام المجانية</a></li><li><a href="pages/about.html">حول الموقع</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div class="opening"><h1>زُر المتحف مجانًا. <br>واعرف القواعد أولًا.</h1>
+<p class="lede">أيام الدخول المجاني القادمة في متاحف شيكاغو، وكل يوم منها مأخوذ من صفحة المتحف نفسه. اعرف من يحق له الدخول، وما الإثبات المطلوب، وهل يلزم الحجز.</p>
+<div class="hero-actions"><a class="btn" href="#calendar">ابحث عن يوم مجاني</a>
+<button class="btn plain" id="weekend-btn" type="button" data-needs-list hidden>عطلات نهاية الأسبوع فقط</button></div>
+<p class="always">مجاني للجميع في كل يوم يفتحان فيه: <a href="museums/nmma.html">المتحف الوطني للفن المكسيكي</a> و<a href="museums/lpz.html">حديقة حيوان لينكولن بارك</a>.</p></div>
+<section id="weekend" aria-labelledby="weekend-label" hidden><h2 id="weekend-label" class="small-title">اليوم المجاني القادم في عطلة نهاية الأسبوع</h2>
+<div id="weekend-sheet"></div><ul id="weekend-next" aria-label="أيام لاحقة في عطلة نهاية الأسبوع"></ul></section>
+<div class="week-strip" data-needs-list hidden><h2 class="small-title">الأيام السبعة القادمة. اختر يومًا لعرض التفاصيل.</h2>
+<ul id="week"></ul></div>
+</div></section>
+
+<section class="wrap calendar" id="calendar">
+<div class="head"><div><h2 id="results-title" tabindex="-1">الأيام المجانية القادمة</h2>
+<p>مأخوذة من صفحات المتاحف نفسها <strong id="checked-on"></strong>.</p></div>
+<button class="btn plain" id="share" type="button" data-needs-list hidden>مشاركة هذا العرض</button></div>
+<div id="load-error" class="notice"><h3>لم يتم تحميل قائمة التواريخ</h3>
+<p>أعد تحميل الصفحة وتأكد من تفعيل JavaScript. وحتى ذلك الحين، استخدم صفحات المتاحف نفسها:</p><ul><li><a href="https://www.fieldmuseum.org/our-events/free-wednesdays">متحف فيلد</a></li><li><a href="https://www.sheddaquarium.org/plan-a-visit/get-tickets/discounts-and-free-hours/illinois-resident-free-hours">حوض شيد للأحياء المائية</a></li><li><a href="https://www.griffinmsi.org/zipcode-validation">متحف غريفين للعلوم والصناعة</a></li><li><a href="https://www.chicagohistory.org/visit-us/">متحف تاريخ شيكاغو</a></li><li><a href="https://naturemuseum.org/plan-your-visit/illinois-resident-free-days">متحف بيغي نوتبيرت للطبيعة</a></li><li><a href="https://www.obama.org/visit/museum-ticket-discounts/illinois-free-days/">متحف مركز أوباما الرئاسي</a></li><li><a href="https://mcachicago.org/visit/faq/">متحف الفن المعاصر</a></li><li><a href="https://americanwritersmuseum.org/chicago-museum-free-days/">متحف الكُتّاب الأمريكيين</a></li></ul></div>
+<section id="month" aria-labelledby="month-title" data-needs-list hidden>
+<div class="month-head"><button id="prev-month" type="button" aria-label="الشهر السابق">‹</button><h3 id="month-title" aria-live="polite"></h3><button id="next-month" type="button" aria-label="الشهر التالي">›</button>
+<p class="key"><span class="k-res">سكان إلينوي</span><span class="k-all">الجميع</span></p></div>
+<table><thead><tr><th scope="col"><abbr title="الأحد">أحد</abbr></th><th scope="col"><abbr title="الاثنين">اثنين</abbr></th><th scope="col"><abbr title="الثلاثاء">ثلاثاء</abbr></th><th scope="col"><abbr title="الأربعاء">أربعاء</abbr></th><th scope="col"><abbr title="الخميس">خميس</abbr></th><th scope="col"><abbr title="الجمعة">جمعة</abbr></th><th scope="col"><abbr title="السبت">سبت</abbr></th></tr></thead><tbody id="month-grid"></tbody></table>
+</section>
+<form id="filters" class="panel" aria-label="تصفية الأيام المجانية" data-needs-list hidden><details open><summary>عوامل التصفية<span id="filter-count"></span></summary>
+<fieldset><legend>من سيذهب؟</legend>
+<label class="check"><input type="radio" name="who" value="resident" checked><span>سكان إلينوي</span></label>
+<label class="check"><input type="radio" name="who" value="everyone"><span>شخص من خارج إلينوي</span></label></fieldset>
+<fieldset><legend>أي أيام؟</legend>
+<label class="check"><input type="radio" name="day" value="any" checked><span>أي يوم</span></label>
+<label class="check"><input type="radio" name="day" value="weekend"><span>عطلة نهاية الأسبوع (السبت والأحد)</span></label>
+<label class="check"><input type="radio" name="day" value="weekday"><span>أيام الأسبوع العادية</span></label>
+<label class="check"><input type="checkbox" name="late"><span>مفتوح بعد 6 مساءً</span></label></fieldset>
+<fieldset><legend>التواريخ</legend>
+<label class="field">من<input type="date" name="from"></label>
+<label class="field">إلى<input type="date" name="to"></label></fieldset>
+<fieldset><legend>المتاحف</legend><div id="museum-options"></div></fieldset>
+<button class="btn plain" id="clear-filters" type="button">مسح عوامل التصفية</button>
+<label class="check remember"><input type="checkbox" name="remember"><span>تذكّر عوامل التصفية هذه في هذا المتصفح</span></label>
+</details></form>
+<div id="results" data-needs-list hidden>
+<div id="saved" class="notice" hidden><p>هذه عوامل التصفية المحفوظة من المرة السابقة.</p><button class="btn plain small" id="forget" type="button">حذفها</button></div>
+<p id="bad-link" class="notice" hidden></p>
+<div id="old-copy" class="notice" hidden><p id="old-copy-text"></p><button class="btn plain small" id="reload" type="button">إعادة التحميل</button></div>
+<p id="stale" class="notice" hidden></p>
+<div id="active" hidden><p class="active-label">المعروض فقط:</p><ul id="active-list"></ul><button class="link" id="active-clear" type="button">مسح الكل</button></div>
+<p id="count" role="status"></p>
+<ol id="days"></ol>
+<div id="empty" hidden><h3>لا توجد أيام مجانية تطابق عوامل التصفية</h3><p id="empty-reason"></p>
+<p class="actions"><button class="btn" id="empty-next" type="button" hidden></button><button class="btn plain" id="empty-reset" type="button">مسح عوامل التصفية</button></p>
+<p>مجاني في كل يوم يفتحان فيه: <a href="museums/nmma.html">المتحف الوطني للفن المكسيكي</a> و<a href="museums/lpz.html">حديقة حيوان لينكولن بارك</a>.</p></div>
+<button class="btn plain" id="more" type="button">عرض تواريخ أكثر</button>
+</div></section>
+
+<section class="museums" id="museums"><div class="wrap">
+<h2>القواعد لكل متحف على حدة</h2>
+<p class="intro">معظم الأيام المجانية مخصصة لسكان إلينوي فقط. وأي تاريخ لم يتأكد من صفحة المتحف نفسه لا يُدرج هنا.</p>
+<h3>متاحف بتواريخ مؤكدة</h3><ul id="museums-dated"></ul>
+<h3>مجانية في كل أيام الافتتاح</h3><ul id="museums-always_free"></ul>
+<h3>قيد الانتظار: تواريخ غير مؤكدة</h3><ul id="museums-held"></ul>
+</div></section>
+
+<section class="wrap trust"><h2>لماذا لا تظهر تواريخ لبعض المتاحف</h2>
+<div><p>تُنسخ قوائم الأيام المجانية من موقع إلى آخر، وتنتقل الأخطاء معها. وأثناء مراجعة هذا التقويم وجدنا موقعًا إرشاديًا واسع الانتشار يختلف عن صفحة المتحف نفسه في تاريخين.</p>
+<p>لذلك لا يظهر أي تاريخ هنا إلا بعد قراءته في صفحة المتحف نفسه. وإذا لم تذكر الصفحة السنة أو تعذّر فتحها، يبقى المتحف قيد الانتظار. <a href="pages/how-it-works.html#checking">اطّلع على طريقة مراجعة التواريخ</a> أو <a href="pages/corrections.html">أبلغ عن تاريخ خاطئ</a>.</p></div></section>
+<div id="status" role="status"></div>
+</main>
+<footer><div class="wrap">
+<div><p>دليل مستقل، غير تابع لأي متحف أو لمدينة شيكاغو وغير معتمد من أي منها. ويمكن للمتاحف تغيير التواريخ والقواعد في أي وقت.</p>
+<p class="machine">تُرجمت هذه الصفحة بمساعدة الترجمة الآلية. إذا وجدت خطأ، <a href="pages/corrections.html">فأخبرنا به</a>.</p></div>
+<ul>
+<li><a href="pages/how-it-works.html">كيف تعمل الأيام المجانية</a></li>
+<li><a href="pages/corrections.html">الإبلاغ عن تاريخ خاطئ</a></li>
+<li><a href="pages/privacy.html">الخصوصية</a></li>
+<li><a href="pages/about.html">حول الموقع</a></li>
+</ul>
+</div></footer>
+<script src="../data/free-days.js?v=757653d0" defer></script>
+<script src="../data/ar.js" defer></script>
+<script src="../analytics.js?v=ee11fbe9" defer></script>
+<script src="../script.js?v=6bd22205" defer></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://hakimeh-nasiri.github.io/chicago-free-days/ur/">
+<meta property="og:title" content="شکاگو کے عجائب گھروں کے مفت دن: جانچی ہوئی تاریخیں اور قواعد">
+<meta property="og:description" content="شکاگو کے عجائب گھروں کے آنے والے مفت دن، ہر عجائب گھر کے اپنے صفحے سے پڑھے گئے، رہائش، ثبوت اور بکنگ کے قواعد کے ساتھ۔ ویک اینڈ، تاریخ یا عجائب گھر کے لحاظ سے فلٹر کریں۔">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hakimeh-nasiri.github.io/chicago-free-days/ur/">
+<link rel="alternate" hreflang="en" href="https://hakimeh-nasiri.github.io/chicago-free-days/">
+<link rel="alternate" hreflang="fa" href="https://hakimeh-nasiri.github.io/chicago-free-days/fa/">
+<link rel="alternate" hreflang="ar" href="https://hakimeh-nasiri.github.io/chicago-free-days/ar/">
+<link rel="alternate" hreflang="ur" href="https://hakimeh-nasiri.github.io/chicago-free-days/ur/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hakimeh-nasiri.github.io/chicago-free-days/zh/">
+<link rel="alternate" hreflang="x-default" href="https://hakimeh-nasiri.github.io/chicago-free-days/">
+<title>شکاگو کے عجائب گھروں کے مفت دن: جانچی ہوئی تاریخیں اور قواعد</title>
+<meta name="description" content="شکاگو کے عجائب گھروں کے آنے والے مفت دن، ہر عجائب گھر کے اپنے صفحے سے پڑھے گئے، رہائش، ثبوت اور بکنگ کے قواعد کے ساتھ۔ ویک اینڈ، تاریخ یا عجائب گھر کے لحاظ سے فلٹر کریں۔">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=e0db7bd5">
+</head>
+<body>
+<a class="skip" href="#main">اصل مواد پر جائیں</a>
+<header><p class="topnote">تاریخیں اور قواعد بدل سکتے ہیں۔ جانے سے پہلے عجائب گھر کے اپنے صفحے پر تصدیق کریں۔</p><ul class="langs" aria-label="زبان"><li><a href="../index.html" lang="en" hreflang="en">English</a></li><li><a href="../fa/index.html" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../ar/index.html" lang="ar" hreflang="ar">العربية</a></li><li><a href="../ur/index.html" lang="ur" hreflang="ur" aria-current="true">اردو</a></li><li><a href="../zh/index.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></li></ul><div class="wrap">
+<a class="brand" href="index.html">شکاگو کے <b>مفت</b> دن</a>
+<button id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">مینو</button>
+<nav id="nav" aria-label="مرکزی مینو"><ul><li><a href="index.html#calendar">کیلنڈر</a></li><li><a href="index.html#museums">عجائب گھر</a></li><li><a href="pages/how-it-works.html">مفت دن کیسے کام کرتے ہیں</a></li><li><a href="pages/about.html">تعارف</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div class="opening"><h1>عجائب گھر مفت دیکھیں۔ <br>پہلے قواعد جان لیں۔</h1>
+<p class="lede">شکاگو کے عجائب گھروں کے آنے والے مفت دن، ہر ایک عجائب گھر کے اپنے صفحے سے پڑھا گیا۔ دیکھیں کہ کون اہل ہے، کون سا ثبوت لانا ہے اور کیا بکنگ ضروری ہے۔</p>
+<div class="hero-actions"><a class="btn" href="#calendar">مفت دن تلاش کریں</a>
+<button class="btn plain" id="weekend-btn" type="button" data-needs-list hidden>صرف ویک اینڈ دکھائیں</button></div>
+<p class="always">ہر کھلے دن، سب کے لیے مفت: <a href="museums/nmma.html">نیشنل میوزیم آف میکسیکن آرٹ</a> اور <a href="museums/lpz.html">لنکن پارک چڑیا گھر</a>۔</p></div>
+<section id="weekend" aria-labelledby="weekend-label" hidden><h2 id="weekend-label" class="small-title">ویک اینڈ کا اگلا مفت دن</h2>
+<div id="weekend-sheet"></div><ul id="weekend-next" aria-label="ویک اینڈ کے بعد کے دن"></ul></section>
+<div class="week-strip" data-needs-list hidden><h2 class="small-title">اگلے سات دن۔ تفصیل دیکھنے کے لیے کوئی دن منتخب کریں۔</h2>
+<ul id="week"></ul></div>
+</div></section>
+
+<section class="wrap calendar" id="calendar">
+<div class="head"><div><h2 id="results-title" tabindex="-1">آنے والے مفت دن</h2>
+<p>عجائب گھروں کے اپنے صفحوں سے پڑھے گئے <strong id="checked-on"></strong>۔</p></div>
+<button class="btn plain" id="share" type="button" data-needs-list hidden>یہ منظر شیئر کریں</button></div>
+<div id="load-error" class="notice"><h3>تاریخوں کی فہرست لوڈ نہیں ہوئی</h3>
+<p>صفحہ دوبارہ لوڈ کریں اور دیکھیں کہ JavaScript آن ہے۔ تب تک عجائب گھروں کے اپنے صفحے استعمال کریں:</p><ul><li><a href="https://www.fieldmuseum.org/our-events/free-wednesdays">فیلڈ میوزیم</a></li><li><a href="https://www.sheddaquarium.org/plan-a-visit/get-tickets/discounts-and-free-hours/illinois-resident-free-hours">شیڈ ایکویریم</a></li><li><a href="https://www.griffinmsi.org/zipcode-validation">گرفن میوزیم آف سائنس اینڈ انڈسٹری</a></li><li><a href="https://www.chicagohistory.org/visit-us/">شکاگو ہسٹری میوزیم</a></li><li><a href="https://naturemuseum.org/plan-your-visit/illinois-resident-free-days">پیگی نوٹبارٹ نیچر میوزیم</a></li><li><a href="https://www.obama.org/visit/museum-ticket-discounts/illinois-free-days/">اوباما صدارتی مرکز میوزیم</a></li><li><a href="https://mcachicago.org/visit/faq/">میوزیم آف کنٹیمپریری آرٹ</a></li><li><a href="https://americanwritersmuseum.org/chicago-museum-free-days/">امریکن رائٹرز میوزیم</a></li></ul></div>
+<section id="month" aria-labelledby="month-title" data-needs-list hidden>
+<div class="month-head"><button id="prev-month" type="button" aria-label="پچھلا مہینہ">‹</button><h3 id="month-title" aria-live="polite"></h3><button id="next-month" type="button" aria-label="اگلا مہینہ">›</button>
+<p class="key"><span class="k-res">الینوائے کے رہائشی</span><span class="k-all">سب</span></p></div>
+<table><thead><tr><th scope="col"><abbr title="اتوار">اتوار</abbr></th><th scope="col"><abbr title="پیر">پیر</abbr></th><th scope="col"><abbr title="منگل">منگل</abbr></th><th scope="col"><abbr title="بدھ">بدھ</abbr></th><th scope="col"><abbr title="جمعرات">جمعرات</abbr></th><th scope="col"><abbr title="جمعہ">جمعہ</abbr></th><th scope="col"><abbr title="ہفتہ">ہفتہ</abbr></th></tr></thead><tbody id="month-grid"></tbody></table>
+</section>
+<form id="filters" class="panel" aria-label="مفت دن فلٹر کریں" data-needs-list hidden><details open><summary>فلٹر<span id="filter-count"></span></summary>
+<fieldset><legend>کون جا رہا ہے؟</legend>
+<label class="check"><input type="radio" name="who" value="resident" checked><span>الینوائے کے رہائشی</span></label>
+<label class="check"><input type="radio" name="who" value="everyone"><span>الینوائے سے باہر کا کوئی فرد</span></label></fieldset>
+<fieldset><legend>کون سے دن؟</legend>
+<label class="check"><input type="radio" name="day" value="any" checked><span>کوئی بھی دن</span></label>
+<label class="check"><input type="radio" name="day" value="weekend"><span>ویک اینڈ (ہفتہ اور اتوار)</span></label>
+<label class="check"><input type="radio" name="day" value="weekday"><span>ہفتے کے عام دن</span></label>
+<label class="check"><input type="checkbox" name="late"><span>شام 6 بجے کے بعد کھلا</span></label></fieldset>
+<fieldset><legend>تاریخیں</legend>
+<label class="field">سے<input type="date" name="from"></label>
+<label class="field">تک<input type="date" name="to"></label></fieldset>
+<fieldset><legend>عجائب گھر</legend><div id="museum-options"></div></fieldset>
+<button class="btn plain" id="clear-filters" type="button">فلٹر صاف کریں</button>
+<label class="check remember"><input type="checkbox" name="remember"><span>یہ فلٹر اسی براؤزر میں یاد رکھیں</span></label>
+</details></form>
+<div id="results" data-needs-list hidden>
+<div id="saved" class="notice" hidden><p>یہ وہ فلٹر ہیں جو آپ نے پچھلی بار محفوظ کیے تھے۔</p><button class="btn plain small" id="forget" type="button">بھول جائیں</button></div>
+<p id="bad-link" class="notice" hidden></p>
+<div id="old-copy" class="notice" hidden><p id="old-copy-text"></p><button class="btn plain small" id="reload" type="button">دوبارہ لوڈ کریں</button></div>
+<p id="stale" class="notice" hidden></p>
+<div id="active" hidden><p class="active-label">صرف یہ دکھائے جا رہے ہیں:</p><ul id="active-list"></ul><button class="link" id="active-clear" type="button">سب صاف کریں</button></div>
+<p id="count" role="status"></p>
+<ol id="days"></ol>
+<div id="empty" hidden><h3>ان فلٹرز کے مطابق کوئی مفت دن نہیں</h3><p id="empty-reason"></p>
+<p class="actions"><button class="btn" id="empty-next" type="button" hidden></button><button class="btn plain" id="empty-reset" type="button">فلٹر صاف کریں</button></p>
+<p>ہر کھلے دن مفت: <a href="museums/nmma.html">نیشنل میوزیم آف میکسیکن آرٹ</a> اور <a href="museums/lpz.html">لنکن پارک چڑیا گھر</a>۔</p></div>
+<button class="btn plain" id="more" type="button">مزید تاریخیں دکھائیں</button>
+</div></section>
+
+<section class="museums" id="museums"><div class="wrap">
+<h2>ہر عجائب گھر کے قواعد</h2>
+<p class="intro">زیادہ تر مفت دن صرف الینوائے کے رہائشیوں کے لیے ہیں۔ جس تاریخ کی تصدیق عجائب گھر کے اپنے صفحے سے نہ ہو سکی، وہ شامل نہیں کی گئی۔</p>
+<h3>تصدیق شدہ تاریخوں کے ساتھ</h3><ul id="museums-dated"></ul>
+<h3>ہر کھلے دن مفت</h3><ul id="museums-always_free"></ul>
+<h3>انتظار میں: تاریخوں کی تصدیق نہیں ہوئی</h3><ul id="museums-held"></ul>
+</div></section>
+
+<section class="wrap trust"><h2>کچھ عجائب گھروں کی تاریخیں یہاں کیوں نہیں</h2>
+<div><p>مفت دنوں کی فہرستیں ایک سائٹ سے دوسری پر نقل ہوتی ہیں اور غلطیاں بھی ساتھ چلی جاتی ہیں۔ اس کیلنڈر کی جانچ کے دوران ہمیں ایک مقبول گائیڈ ملی جو دو تاریخوں پر عجائب گھر کے اپنے صفحے سے مختلف تھی۔</p>
+<p>اس لیے یہاں کوئی تاریخ تبھی آتی ہے جب وہ عجائب گھر کے اپنے صفحے پر پڑھی جا چکی ہو۔ اگر صفحے پر سال نہ ہو یا صفحہ نہ کھلے تو وہ عجائب گھر انتظار میں رہتا ہے۔ <a href="pages/how-it-works.html#checking">دیکھیں کہ تاریخیں کیسے جانچی جاتی ہیں</a> یا <a href="pages/corrections.html">غلط تاریخ کی اطلاع دیں</a>۔</p></div></section>
+<div id="status" role="status"></div>
+</main>
+<footer><div class="wrap">
+<div><p>ایک آزاد گائیڈ۔ اس کا کسی عجائب گھر یا شکاگو شہر سے تعلق نہیں اور نہ ہی ان کی توثیق حاصل ہے۔ عجائب گھر کسی بھی وقت تاریخیں اور قواعد بدل سکتے ہیں۔</p>
+<p class="machine">اس صفحے کا ترجمہ مشینی مدد سے کیا گیا ہے۔ اگر کوئی غلطی نظر آئے تو <a href="pages/corrections.html">ہمیں بتائیں</a>۔</p></div>
+<ul>
+<li><a href="pages/how-it-works.html">مفت دن کیسے کام کرتے ہیں</a></li>
+<li><a href="pages/corrections.html">غلط تاریخ کی اطلاع دیں</a></li>
+<li><a href="pages/privacy.html">رازداری</a></li>
+<li><a href="pages/about.html">تعارف</a></li>
+</ul>
+</div></footer>
+<script src="../data/free-days.js?v=757653d0" defer></script>
+<script src="../data/ur.js" defer></script>
+<script src="../analytics.js?v=ee11fbe9" defer></script>
+<script src="../script.js?v=6bd22205" defer></script>
+</body>
+</html>

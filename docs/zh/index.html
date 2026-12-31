@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://hakimeh-nasiri.github.io/chicago-free-days/zh/">
+<meta property="og:title" content="芝加哥博物馆免费日：经核对的日期与规则">
+<meta property="og:description" content="芝加哥各博物馆近期免费日，均取自博物馆官方页面，并列出居民资格、证明和预约规则。可按周末、日期或博物馆筛选。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hakimeh-nasiri.github.io/chicago-free-days/zh/">
+<link rel="alternate" hreflang="en" href="https://hakimeh-nasiri.github.io/chicago-free-days/">
+<link rel="alternate" hreflang="fa" href="https://hakimeh-nasiri.github.io/chicago-free-days/fa/">
+<link rel="alternate" hreflang="ar" href="https://hakimeh-nasiri.github.io/chicago-free-days/ar/">
+<link rel="alternate" hreflang="ur" href="https://hakimeh-nasiri.github.io/chicago-free-days/ur/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hakimeh-nasiri.github.io/chicago-free-days/zh/">
+<link rel="alternate" hreflang="x-default" href="https://hakimeh-nasiri.github.io/chicago-free-days/">
+<title>芝加哥博物馆免费日：经核对的日期与规则</title>
+<meta name="description" content="芝加哥各博物馆近期免费日，均取自博物馆官方页面，并列出居民资格、证明和预约规则。可按周末、日期或博物馆筛选。">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=e0db7bd5">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><p class="topnote">日期和规则可能变动。出发前请在博物馆官方页面确认。</p><ul class="langs" aria-label="语言"><li><a href="../index.html" lang="en" hreflang="en">English</a></li><li><a href="../fa/index.html" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../ar/index.html" lang="ar" hreflang="ar">العربية</a></li><li><a href="../ur/index.html" lang="ur" hreflang="ur">اردو</a></li><li><a href="../zh/index.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">中文</a></li></ul><div class="wrap">
+<a class="brand" href="index.html">芝加哥<b>免费</b>日</a>
+<button id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">菜单</button>
+<nav id="nav" aria-label="主导航"><ul><li><a href="index.html#calendar">日历</a></li><li><a href="index.html#museums">博物馆</a></li><li><a href="pages/how-it-works.html">免费日怎么用</a></li><li><a href="pages/about.html">关于</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div class="opening"><h1>免费逛博物馆。<br>先了解规则。</h1>
+<p class="lede">芝加哥各博物馆近期免费日，每一条都取自博物馆官方页面。看看谁符合条件、要带什么证明、是否需要预约。</p>
+<div class="hero-actions"><a class="btn" href="#calendar">查找免费日</a>
+<button class="btn plain" id="weekend-btn" type="button" data-needs-list hidden>只看周末</button></div>
+<p class="always">每个开馆日都对所有人免费：<a href="museums/nmma.html">国立墨西哥艺术博物馆</a>和<a href="museums/lpz.html">林肯公园动物园</a>。</p></div>
+<section id="weekend" aria-labelledby="weekend-label" hidden><h2 id="weekend-label" class="small-title">下一个周末免费日</h2>
+<div id="weekend-sheet"></div><ul id="weekend-next" aria-label="之后的周末免费日"></ul></section>
+<div class="week-strip" data-needs-list hidden><h2 class="small-title">未来七天。选择一天查看详情。</h2>
+<ul id="week"></ul></div>
+</div></section>
+
+<section class="wrap calendar" id="calendar">
+<div class="head"><div><h2 id="results-title" tabindex="-1">近期免费日</h2>
+<p>取自各博物馆官方页面，读取时间：<strong id="checked-on"></strong>。</p></div>
+<button class="btn plain" id="share" type="button" data-needs-list hidden>分享当前视图</button></div>
+<div id="load-error" class="notice"><h3>日期列表未能加载</h3>
+<p>请重新加载页面，并确认已启用 JavaScript。在此之前，请使用博物馆官方页面：</p><ul><li><a href="https://www.fieldmuseum.org/our-events/free-wednesdays">菲尔德自然历史博物馆</a></li><li><a href="https://www.sheddaquarium.org/plan-a-visit/get-tickets/discounts-and-free-hours/illinois-resident-free-hours">谢德水族馆</a></li><li><a href="https://www.griffinmsi.org/zipcode-validation">格里芬科学与工业博物馆</a></li><li><a href="https://www.chicagohistory.org/visit-us/">芝加哥历史博物馆</a></li><li><a href="https://naturemuseum.org/plan-your-visit/illinois-resident-free-days">佩吉·诺特巴特自然博物馆</a></li><li><a href="https://www.obama.org/visit/museum-ticket-discounts/illinois-free-days/">奥巴马总统中心博物馆</a></li><li><a href="https://mcachicago.org/visit/faq/">当代艺术博物馆</a></li><li><a href="https://americanwritersmuseum.org/chicago-museum-free-days/">美国作家博物馆</a></li></ul></div>
+<section id="month" aria-labelledby="month-title" data-needs-list hidden>
+<div class="month-head"><button id="prev-month" type="button" aria-label="上个月">‹</button><h3 id="month-title" aria-live="polite"></h3><button id="next-month" type="button" aria-label="下个月">›</button>
+<p class="key"><span class="k-res">伊利诺伊州居民</span><span class="k-all">所有人</span></p></div>
+<table><thead><tr><th scope="col"><abbr title="星期日">日</abbr></th><th scope="col"><abbr title="星期一">一</abbr></th><th scope="col"><abbr title="星期二">二</abbr></th><th scope="col"><abbr title="星期三">三</abbr></th><th scope="col"><abbr title="星期四">四</abbr></th><th scope="col"><abbr title="星期五">五</abbr></th><th scope="col"><abbr title="星期六">六</abbr></th></tr></thead><tbody id="month-grid"></tbody></table>
+</section>
+<form id="filters" class="panel" aria-label="筛选免费日" data-needs-list hidden><details open><summary>筛选<span id="filter-count"></span></summary>
+<fieldset><legend>谁要去？</legend>
+<label class="check"><input type="radio" name="who" value="resident" checked><span>伊利诺伊州居民</span></label>
+<label class="check"><input type="radio" name="who" value="everyone"><span>伊利诺伊州以外的访客</span></label></fieldset>
+<fieldset><legend>哪些日子？</legend>
+<label class="check"><input type="radio" name="day" value="any" checked><span>任何一天</span></label>
+<label class="check"><input type="radio" name="day" value="weekend"><span>周末</span></label>
+<label class="check"><input type="radio" name="day" value="weekday"><span>工作日</span></label>
+<label class="check"><input type="checkbox" name="late"><span>下午6点后仍开放</span></label></fieldset>
+<fieldset><legend>日期</legend>
+<label class="field">从<input type="date" name="from"></label>
+<label class="field">到<input type="date" name="to"></label></fieldset>
+<fieldset><legend>博物馆</legend><div id="museum-options"></div></fieldset>
+<button class="btn plain" id="clear-filters" type="button">清除筛选</button>
+<label class="check remember"><input type="checkbox" name="remember"><span>在此浏览器中记住这些筛选条件</span></label>
+</details></form>
+<div id="results" data-needs-list hidden>
+<div id="saved" class="notice" hidden><p>这是您上次保存的筛选条件。</p><button class="btn plain small" id="forget" type="button">不再记住</button></div>
+<p id="bad-link" class="notice" hidden></p>
+<div id="old-copy" class="notice" hidden><p id="old-copy-text"></p><button class="btn plain small" id="reload" type="button">重新加载</button></div>
+<p id="stale" class="notice" hidden></p>
+<div id="active" hidden><p class="active-label">仅显示：</p><ul id="active-list"></ul><button class="link" id="active-clear" type="button">全部清除</button></div>
+<p id="count" role="status"></p>
+<ol id="days"></ol>
+<div id="empty" hidden><h3>没有符合筛选条件的免费日</h3><p id="empty-reason"></p>
+<p class="actions"><button class="btn" id="empty-next" type="button" hidden></button><button class="btn plain" id="empty-reset" type="button">清除筛选</button></p>
+<p>每个开馆日都免费：<a href="museums/nmma.html">国立墨西哥艺术博物馆</a>和<a href="museums/lpz.html">林肯公园动物园</a>。</p></div>
+<button class="btn plain" id="more" type="button">显示更多日期</button>
+</div></section>
+
+<section class="museums" id="museums"><div class="wrap">
+<h2>各博物馆的规则</h2>
+<p class="intro">大多数免费日仅限伊利诺伊州居民。凡无法在博物馆官方页面确认的日期，一律不列出。</p>
+<h3>日期已确认</h3><ul id="museums-dated"></ul>
+<h3>每个开馆日都免费</h3><ul id="museums-always_free"></ul>
+<h3>待定：日期未确认</h3><ul id="museums-held"></ul>
+</div></section>
+
+<section class="wrap trust"><h2>为什么有些博物馆没有日期</h2>
+<div><p>免费日清单常在网站之间互相转抄，错误也随之流传。核对本日历时，我们发现一份广为流传的指南有两个日期与博物馆官方页面不符。</p>
+<p>因此，只有在博物馆官方页面上读到的日期才会出现在这里。如果页面没有写明年份或无法打开，该博物馆就保持待定。<a href="pages/how-it-works.html#checking">了解日期如何核对</a>，或<a href="pages/corrections.html">报告错误日期</a>。</p></div></section>
+<div id="status" role="status"></div>
+</main>
+<footer><div class="wrap">
+<div><p>独立指南，与任何博物馆或芝加哥市均无隶属关系，也未获其认可。博物馆可能随时更改日期和规则。</p>
+<p class="machine">本页由机器辅助翻译。如发现错误，<a href="pages/corrections.html">请告诉我们</a>。</p></div>
+<ul>
+<li><a href="pages/how-it-works.html">免费日怎么用</a></li>
+<li><a href="pages/corrections.html">报告错误日期</a></li>
+<li><a href="pages/privacy.html">隐私</a></li>
+<li><a href="pages/about.html">关于</a></li>
+</ul>
+</div></footer>
+<script src="../data/free-days.js?v=757653d0" defer></script>
+<script src="../data/zh.js" defer></script>
+<script src="../analytics.js?v=ee11fbe9" defer></script>
+<script src="../script.js?v=6bd22205" defer></script>
+</body>
+</html>

@@ -31,7 +31,7 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDi
     const o = JSON.parse(t("data/free-days.js").match(/= (.*);\s*$/s)[1]).museums.find(m => m.id === "obama"); ok(o.booking_need === "required" && !/encourages/.test(JSON.stringify(o)), "data");
   });
   const server = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.url, "http://x").pathname); if (p.endsWith("/")) p += "index.html"; let f = path.join(PUB, p), code = 200;
-    if (!f.startsWith(PUB) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { f = path.join(PUB, "404.html"); code = 404; } r.writeHead(code, { "Content-Type": TYPES[path.extname(f)] || "text/plain" }); fs.createReadStream(f).pipe(r); }).listen(0, "127.0.0.1");
+    if (!f.startsWith(PUB) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { f = path.join(PUB, "404.html"); code = 404; } r.writeHead(code, { "Content-Type": TYPES[path.extname(f)] || "text/plain" }); fs.createReadStream(f).on("error", () => r.destroy()).pipe(r); }).listen(0, "127.0.0.1");
   await new Promise(r => server.once("listening", r)); const base = `http://127.0.0.1:${server.address().port}/`, b = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const ctx = await b.newContext({ timezoneId: "America/Chicago" }), p = await ctx.newPage(), out = [], errs = []; await p.clock.install({ time: new Date(built + "T18:00:00Z") });
   p.on("request", q => { if (!q.url().startsWith(base) && !/^(data|blob):/.test(q.url())) out.push(q.url()); }); p.on("pageerror", e => errs.push(e.message));
@@ -44,6 +44,7 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDi
   await test("A mistyped deep address shows a working error page", async () => { const r = await p.goto(base + "museums/x/y.html"); ok(r.status() === 404, "status"); await p.click("main a"); ok(p.url().includes("/index.html#calendar"), p.url()); ok(await p.locator(".entry").count(), "no entries"); });
   await test("Works in a repository subfolder, as on github.io, error page included", async () => {
     const r = build({ site_address: "https://sample.example/repo/" }); ok(r.status === 0, r.stderr);
+    await p.goto("about:blank"); // the folder moves next, so the open page must not ask for more files
     const sub = path.join(TMP, "sub"); fs.mkdirSync(sub); fs.renameSync(PUB, path.join(sub, "repo"));
     const s2 = http.createServer((q, w) => { const u = decodeURIComponent(new URL(q.url, "http://x").pathname); let f = path.join(sub, u.endsWith("/") ? u + "index.html" : u), code = 200;
       if (!f.startsWith(sub) || !fs.existsSync(f)) { f = path.join(sub, "repo/404.html"); code = 404; } w.writeHead(code, { "Content-Type": TYPES[path.extname(f)] || "text/plain" }); fs.createReadStream(f).pipe(w); }).listen(0, "127.0.0.1");
