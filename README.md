@@ -29,7 +29,7 @@ Built with AI assistance. The museum pages have been read with an AI tool so far
 Not affiliated with any museum or the City of Chicago.
 
 ## License
-Code and original text: [MIT](LICENSE), Copyright (c) 2026 Hana Nasiri.
+Code and original text: [MIT](LICENSE), Copyright (c) 2026 Hakimeh Nasiri.
 
 Not covered by the MIT license:
 - **Fonts** in `assets/fonts` stay under the SIL Open Font License, with their license files beside them.
